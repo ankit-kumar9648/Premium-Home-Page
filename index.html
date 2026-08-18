@@ -1,652 +1,1182 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>PulseTrace | Automated API Monitoring</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <title>PulseTrace | Automated API Monitoring</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet" />
 
-<script id="tailwind-config">
-tailwind.config = {
-    darkMode: "class",
-    theme: {
-        extend: {
-            colors: {
-                "on-background": "#e5e1e4",
-                "on-error": "#690005",
-                "tertiary-fixed": "#e2e2e3",
-                "surface-tint": "#d0bcff",
-                "on-tertiary-fixed-variant": "#454748",
-                "on-primary-fixed": "#23005c",
-                "on-primary-container": "#340080",
-                "on-secondary": "#003824",
-                "on-surface": "#e5e1e4",
-                "on-surface-variant": "#cbc3d7",
-                "surface": "#131315",
-                "outline": "#958ea0",
-                "on-error-container": "#ffdad6",
-                "surface-variant": "#353437",
-                "on-secondary-fixed": "#002113",
-                "secondary": "#4edea3",
-                "on-primary": "#3c0091",
-                "on-secondary-fixed-variant": "#005236",
-                "error-container": "#93000a",
-                "surface-container-lowest": "#0e0e10",
-                "surface-bright": "#39393b",
-                "error": "#ffb4ab",
-                "surface-container": "#201f22",
-                "inverse-primary": "#6d3bd7",
-                "primary-container": "#a078ff",
-                "secondary-container": "#00a572",
-                "on-tertiary-container": "#282a2b",
-                "inverse-on-surface": "#313032",
-                "on-tertiary": "#2f3132",
-                "secondary-fixed-dim": "#4edea3",
-                "outline-variant": "#494454",
-                "surface-container-high": "#2a2a2c",
-                "on-primary-fixed-variant": "#5516be",
-                "primary": "#d0bcff",
-                "tertiary": "#c6c6c7",
-                "primary-fixed-dim": "#d0bcff",
-                "background": "#131315",
-                "tertiary-container": "#909192",
-                "on-secondary-container": "#00311f",
-                "secondary-fixed": "#6ffbbe",
-                "surface-container-highest": "#353437",
-                "surface-dim": "#131315",
-                "surface-container-low": "#1c1b1d",
-                "on-tertiary-fixed": "#1a1c1d",
-                "tertiary-fixed-dim": "#c6c6c7",
-                "inverse-surface": "#e5e1e4",
-                "primary-fixed": "#e9ddff"
-            },
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
 
-            borderRadius: {
-                "DEFAULT": "0.125rem",
-                "lg": "0.25rem",
-                "xl": "0.5rem",
-                "full": "0.75rem"
-            },
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
 
-            spacing: {
-                "gutter": "16px",
-                "stack-md": "16px",
-                "container-padding": "24px",
-                "stack-lg": "32px",
-                "unit": "4px",
-                "stack-sm": "8px"
-            },
+            theme: {
+                extend: {
 
-            fontFamily: {
-                "headline-lg-mobile": ["Geist"],
-                "headline-sm": ["Geist"],
-                "label-caps": ["JetBrains Mono"],
-                "body-md": ["Inter"],
-                "display-lg": ["Geist"],
-                "headline-lg": ["Geist"],
-                "code-sm": ["JetBrains Mono"]
-            },
+                    colors: {
+                        "on-background": "#e5e1e4",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e2e2e3",
+                        "surface-tint": "#d0bcff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "on-primary-fixed": "#23005c",
+                        "on-primary-container": "#340080",
+                        "on-secondary": "#003824",
+                        "on-surface": "#e5e1e4",
+                        "on-surface-variant": "#cbc3d7",
+                        "surface": "#131315",
+                        "outline": "#958ea0",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353437",
+                        "on-secondary-fixed": "#002113",
+                        "secondary": "#4edea3",
+                        "on-primary": "#3c0091",
+                        "on-secondary-fixed-variant": "#005236",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-bright": "#39393b",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f22",
+                        "inverse-primary": "#6d3bd7",
+                        "primary-container": "#a078ff",
+                        "secondary-container": "#00a572",
+                        "on-tertiary-container": "#282a2b",
+                        "inverse-on-surface": "#313032",
+                        "on-tertiary": "#2f3132",
+                        "secondary-fixed-dim": "#4edea3",
+                        "outline-variant": "#494454",
+                        "surface-container-high": "#2a2a2c",
+                        "on-primary-fixed-variant": "#5516be",
+                        "primary": "#d0bcff",
+                        "tertiary": "#c6c6c7",
+                        "primary-fixed-dim": "#d0bcff",
+                        "background": "#131315",
+                        "tertiary-container": "#909192",
+                        "on-secondary-container": "#00311f",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#353437",
+                        "surface-dim": "#131315",
+                        "surface-container-low": "#1c1b1d",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e1e4",
+                        "primary-fixed": "#e9ddff"
+                    },
 
-            fontSize: {
-                "headline-lg-mobile": ["24px", {
-                    lineHeight: "1.2",
-                    fontWeight: "600"
-                }],
-                "headline-sm": ["20px", {
-                    lineHeight: "1.4",
-                    fontWeight: "500"
-                }],
-                "label-caps": ["11px", {
-                    lineHeight: "1",
-                    letterSpacing: "0.05em",
-                    fontWeight: "600"
-                }],
-                "body-md": ["14px", {
-                    lineHeight: "1.6",
-                    fontWeight: "400"
-                }],
-                "display-lg": ["48px", {
-                    lineHeight: "1.1",
-                    letterSpacing: "-0.02em",
-                    fontWeight: "600"
-                }],
-                "headline-lg": ["32px", {
-                    lineHeight: "1.2",
-                    letterSpacing: "-0.02em",
-                    fontWeight: "600"
-                }],
-                "code-sm": ["13px", {
-                    lineHeight: "1.5",
-                    fontWeight: "400"
-                }]
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+
+                    spacing: {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "stack-lg": "32px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+
+                    fontFamily: {
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-sm": ["JetBrains Mono"]
+                    },
+
+                    fontSize: {
+                        "headline-lg-mobile": ["24px", {
+                            lineHeight: "1.2",
+                            fontWeight: "600"
+                        }],
+
+                        "headline-sm": ["20px", {
+                            lineHeight: "1.4",
+                            fontWeight: "500"
+                        }],
+
+                        "label-caps": ["11px", {
+                            lineHeight: "1",
+                            letterSpacing: "0.05em",
+                            fontWeight: "600"
+                        }],
+
+                        "body-md": ["14px", {
+                            lineHeight: "1.6",
+                            fontWeight: "400"
+                        }],
+
+                        "display-lg": ["48px", {
+                            lineHeight: "1.1",
+                            letterSpacing: "-0.02em",
+                            fontWeight: "600"
+                        }],
+
+                        "headline-lg": ["32px", {
+                            lineHeight: "1.2",
+                            letterSpacing: "-0.02em",
+                            fontWeight: "600"
+                        }],
+
+                        "code-sm": ["13px", {
+                            lineHeight: "1.5",
+                            fontWeight: "400"
+                        }]
+                    }
+                }
             }
         }
-    }
-}
-</script>
+    </script>
 
-<style>
-    .pulse-ping {
-        animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
+    <style>
 
-    @keyframes ping {
-        75%, 100% {
-            transform: scale(2);
+        /* =====================================================
+           BASE
+        ===================================================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            transition:
+                background-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+        /* =====================================================
+           ANIMATIONS
+        ===================================================== */
+
+        .pulse-ping {
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+
+            75%,
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .slide-up-fade {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
-        }
-    }
-
-    .code-syntax-keyword {
-        color: #8b5cf6;
-    }
-
-    .code-syntax-string {
-        color: #10b981;
-    }
-
-    .code-syntax-comment {
-        color: #a1a1aa;
-    }
-
-    .code-syntax-number {
-        color: #f59e0b;
-    }
-
-    .bg-grid-pattern {
-        background-image:
-            linear-gradient(to right, rgba(73, 68, 84, 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(73, 68, 84, 0.1) 1px, transparent 1px);
-        background-size: 24px 24px;
-    }
-
-    .slide-up-fade {
-        animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        opacity: 0;
-        transform: translateY(40px);
-    }
-
-    @keyframes slideUpFade {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .dashboard-tab {
-        transition: all 0.2s ease;
-    }
-
-    .dashboard-tab.active {
-        background: #27272a;
-        color: #fafafa;
-        border-color: #3f3f46;
-    }
-
-    .dashboard-view {
-        animation: viewFade 0.25s ease;
-    }
-
-    @keyframes viewFade {
-        from {
-            opacity: 0;
-            transform: translateY(5px);
+            transform: translateY(40px);
         }
 
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
+        @keyframes slideUpFade {
 
-    html {
-        scroll-behavior: smooth;
-    }
-</style>
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-tab {
+            transition: all 0.2s ease;
+        }
+
+        .dashboard-tab.active {
+            background: #27272a;
+            color: #fafafa;
+            border-color: #3f3f46;
+        }
+
+        .dashboard-view {
+            animation: viewFade 0.25s ease;
+        }
+
+        @keyframes viewFade {
+
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================================
+           CODE SYNTAX
+        ===================================================== */
+
+        .code-syntax-keyword {
+            color: #8b5cf6;
+        }
+
+        .code-syntax-string {
+            color: #10b981;
+        }
+
+        .code-syntax-comment {
+            color: #a1a1aa;
+        }
+
+        .code-syntax-number {
+            color: #f59e0b;
+        }
+
+        /* =====================================================
+           GRID BACKGROUND
+        ===================================================== */
+
+        .bg-grid-pattern {
+
+            background-image:
+                linear-gradient(
+                    to right,
+                    rgba(73, 68, 84, 0.1) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    to bottom,
+                    rgba(73, 68, 84, 0.1) 1px,
+                    transparent 1px
+                );
+
+            background-size: 24px 24px;
+        }
+
+        /* =====================================================
+           THEME TRANSITIONS
+        ===================================================== */
+
+        header,
+        section,
+        footer,
+        .theme-card,
+        .theme-panel,
+        .theme-border,
+        .theme-button,
+        .theme-text,
+        .theme-muted,
+        #themeToggle {
+
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        /* =====================================================
+           LIGHT MODE
+        ===================================================== */
+
+        body.light-theme {
+
+            background: #f8fafc !important;
+            color: #18181b !important;
+        }
+
+        body.light-theme .text-on-background,
+        body.light-theme .text-on-surface {
+
+            color: #18181b !important;
+        }
+
+        body.light-theme .text-on-surface-variant {
+
+            color: #64748b !important;
+        }
+
+        /* Main backgrounds */
+
+        body.light-theme .bg-\[\#09090b\] {
+
+            background-color: #f8fafc !important;
+        }
+
+        body.light-theme .bg-\[\#18181b\] {
+
+            background-color: #ffffff !important;
+        }
+
+        body.light-theme .bg-\[\#1c1b1d\] {
+
+            background-color: #f1f5f9 !important;
+        }
+
+        body.light-theme .bg-\[\#27272a\] {
+
+            background-color: #e2e8f0 !important;
+        }
+
+        body.light-theme .bg-\[\#000000\] {
+
+            background-color: #ffffff !important;
+        }
+
+        /* Borders */
+
+        body.light-theme .border-\[\#27272a\] {
+
+            border-color: #e2e8f0 !important;
+        }
+
+        body.light-theme .border-\[\#3f3f46\] {
+
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Header */
+
+        body.light-theme header {
+
+            background-color: rgba(255, 255, 255, 0.88) !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        /* Primary button */
+
+        body.light-theme .bg-\[\#fafafa\] {
+
+            background-color: #18181b !important;
+            color: #ffffff !important;
+        }
+
+        body.light-theme .bg-\[\#fafafa\]:hover {
+
+            background-color: #27272a !important;
+        }
+
+        /* Secondary button */
+
+        body.light-theme button.bg-transparent {
+
+            color: #18181b !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        body.light-theme button.bg-transparent:hover {
+
+            background-color: #f1f5f9 !important;
+        }
+
+        /* Dashboard active tab */
+
+        body.light-theme .dashboard-tab.active {
+
+            background: #e2e8f0 !important;
+            color: #18181b !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Grid */
+
+        body.light-theme .bg-grid-pattern {
+
+            background-image:
+                linear-gradient(
+                    to right,
+                    rgba(100, 116, 139, 0.08) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    to bottom,
+                    rgba(100, 116, 139, 0.08) 1px,
+                    transparent 1px
+                );
+        }
+
+        /* Hero radial overlay */
+
+        body.light-theme .hero-radial {
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    transparent 0%,
+                    #f8fafc 70%
+                ) !important;
+        }
+
+        /* Dashboard shadow */
+
+        body.light-theme .dashboard-shell {
+
+            box-shadow:
+                0 20px 40px rgba(15, 23, 42, 0.10) !important;
+        }
+
+        /* Theme toggle */
+
+        body.light-theme #themeToggle {
+
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #475569 !important;
+        }
+
+        body.light-theme #themeToggle:hover {
+
+            border-color: #8b5cf6 !important;
+            color: #7c3aed !important;
+        }
+
+        /* Light code area */
+
+        body.light-theme .trace-code {
+
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 640px) {
+
+            #themeToggle {
+
+                width: 38px;
+                height: 38px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="bg-[#09090b] text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
 
-<!-- ==================== NAVBAR ==================== -->
-
-<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
-    <div class="flex justify-between items-center px-gutter py-4 max-w-7xl mx-auto">
-
-        <a href="#" class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">
-                monitor_heart
-            </span>
-
-            <span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tighter md:text-headline-lg text-headline-lg-mobile">
-                PulseTrace
-            </span>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-6">
-            <a
-                href="#dashboard"
-                class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
-            >
-                Product
-            </a>
-
-            <a
-                href="#docs"
-                class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
-            >
-                Docs
-            </a>
-
-            <a
-                href="#"
-                class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
-            >
-                Pricing
-            </a>
-        </nav>
-
-        <button
-            onclick="showSignInMessage()"
-            class="font-headline-sm text-headline-sm text-primary cursor-pointer active:scale-95 flex items-center gap-2 hover:text-secondary transition-colors"
-        >
-            <span>Sign In</span>
-
-            <span class="material-symbols-outlined">
-                arrow_forward
-            </span>
-        </button>
-
-    </div>
-</header>
+<body
+    class="bg-[#09090b] text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container"
+>
 
 
-<main class="pt-[100px]">
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
 
-<!-- ==================== HERO ==================== -->
-
-<section class="relative pt-16 pb-24 px-gutter overflow-hidden">
-
-    <div class="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none"></div>
-
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#09090b_70%)] pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
-
-        <!-- Badge -->
-
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#18181b] border border-[#27272a] mb-8 font-label-caps text-label-caps text-on-surface-variant">
-
-            <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"></span>
-            </span>
-
-            v2.4 Engine Live — Zero-overhead eBPF tracing
-
-        </div>
-
-
-        <!-- Headline -->
-
-        <h1 class="font-display-lg text-display-lg text-on-surface max-w-4xl mb-6 md:text-[64px] md:leading-[1.1] text-headline-lg-mobile font-headline-lg-mobile tracking-tight">
-
-            Catch API regressions
-            <br class="hidden md:block"/>
-            before your users do.
-
-        </h1>
-
-
-        <!-- Subheadline -->
-
-        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-10 md:text-lg">
-
-            Automated latency and error detection for modern backend pipelines.
-            Deploy with confidence, powered by zero-overhead eBPF tracing.
-
-        </p>
-
-
-        <!-- CTAs -->
-
-        <div class="flex flex-col sm:flex-row gap-4 items-center w-full sm:w-auto">
-
-            <!-- Start Monitoring -->
-
-            <button
-                onclick="scrollToSection('dashboard')"
-                class="w-full sm:w-auto bg-[#fafafa] text-[#09090b] px-6 py-3 rounded font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-[#e5e5e5] transition-colors relative group"
-            >
-
-                <div class="absolute inset-0 rounded bg-primary-container blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
-
-                <span class="relative z-10">
-                    Start Monitoring in 60s
-                </span>
-
-                <span class="material-symbols-outlined relative z-10">
-                    rocket_launch
-                </span>
-
-            </button>
-
-
-            <!-- Read Docs -->
-
-            <button
-                onclick="scrollToSection('docs')"
-                class="w-full sm:w-auto bg-transparent border border-[#27272a] text-[#fafafa] px-6 py-3 rounded font-headline-sm text-headline-sm hover:bg-[#18181b] transition-colors flex items-center justify-center gap-2"
-            >
-
-                Read the Docs
-
-                <span class="material-symbols-outlined">
-                    menu_book
-                </span>
-
-            </button>
-
-        </div>
-
-
-        <!-- ==================== DASHBOARD ==================== -->
+    <header
+        class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30"
+    >
 
         <div
-            id="dashboard"
-            class="mt-20 w-full max-w-5xl slide-up-fade scroll-mt-28"
-            style="animation-delay: 0.2s;"
+            class="flex justify-between items-center px-gutter py-4 max-w-7xl mx-auto"
         >
 
-            <div class="bg-[#18181b] border border-[#27272a] rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)] overflow-hidden transition-colors hover:border-[#3f3f46]">
+            <!-- Logo -->
 
-                <!-- Browser Bar -->
+            <a href="#" class="flex items-center gap-2">
 
-                <div class="flex items-center justify-between px-4 py-3 border-b border-[#27272a] bg-[#1c1b1d]">
+                <span class="material-symbols-outlined text-primary">
+                    monitor_heart
+                </span>
 
-                    <div class="flex gap-2">
+                <span
+                    class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tighter md:text-headline-lg text-headline-lg-mobile"
+                >
+                    PulseTrace
+                </span>
 
-                        <div class="w-3 h-3 rounded-full bg-[#3f3f46]"></div>
-                        <div class="w-3 h-3 rounded-full bg-[#3f3f46]"></div>
-                        <div class="w-3 h-3 rounded-full bg-[#3f3f46]"></div>
+            </a>
 
-                    </div>
 
-                    <div class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2 bg-[#27272a] px-3 py-1 rounded-full">
+            <!-- Desktop navigation -->
 
-                        <span class="material-symbols-outlined text-[14px]">
-                            lock
-                        </span>
+            <nav class="hidden md:flex items-center gap-6">
 
-                        pulsetrace.io / dashboard
+                <a
+                    href="#dashboard"
+                    class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+                >
+                    Product
+                </a>
 
-                    </div>
+                <a
+                    href="#docs"
+                    class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+                >
+                    Docs
+                </a>
 
-                    <div class="w-16"></div>
+                <a
+                    href="#"
+                    class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+                >
+                    Pricing
+                </a>
+
+            </nav>
+
+
+            <!-- Right controls -->
+
+            <div class="flex items-center gap-3">
+
+                <!-- Theme Toggle -->
+
+                <button
+                    id="themeToggle"
+                    onclick="toggleTheme()"
+                    aria-label="Toggle light and dark mode"
+                    title="Toggle theme"
+                    class="w-10 h-10 rounded-lg border border-[#27272a] bg-[#18181b] text-on-surface-variant hover:text-primary hover:border-[#3f3f46] transition-all duration-200 flex items-center justify-center active:scale-95"
+                >
+
+                    <span
+                        id="themeIcon"
+                        class="material-symbols-outlined text-[20px]"
+                    >
+                        light_mode
+                    </span>
+
+                </button>
+
+
+                <!-- Sign In -->
+
+                <button
+                    onclick="showSignInMessage()"
+                    class="font-headline-sm text-headline-sm text-primary cursor-pointer active:scale-95 flex items-center gap-2 hover:text-secondary transition-colors"
+                >
+
+                    <span>Sign In</span>
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="pt-[100px]">
+
+
+        <!-- =====================================================
+             HERO
+        ===================================================== -->
+
+        <section
+            class="relative pt-16 pb-24 px-gutter overflow-hidden"
+        >
+
+            <!-- Grid -->
+
+            <div
+                class="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none"
+            ></div>
+
+
+            <!-- Radial -->
+
+            <div
+                class="hero-radial absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#09090b_70%)] pointer-events-none"
+            ></div>
+
+
+            <div
+                class="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center"
+            >
+
+
+                <!-- Badge -->
+
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#18181b] border border-[#27272a] mb-8 font-label-caps text-label-caps text-on-surface-variant"
+                >
+
+                    <span class="relative flex h-2 w-2">
+
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"
+                        ></span>
+
+                        <span
+                            class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"
+                        ></span>
+
+                    </span>
+
+                    v2.4 Engine Live — Zero-overhead eBPF tracing
 
                 </div>
 
 
-                <div class="p-4 sm:p-6">
+                <!-- Headline -->
 
-                    <!-- Dashboard Tabs -->
+                <h1
+                    class="font-display-lg text-display-lg text-on-surface max-w-4xl mb-6 md:text-[64px] md:leading-[1.1] text-headline-lg-mobile font-headline-lg-mobile tracking-tight"
+                >
 
-                    <div class="flex items-center justify-center mb-6">
+                    Catch API regressions
 
-                        <div class="inline-flex items-center gap-1 p-1 bg-[#09090b] border border-[#27272a] rounded-lg">
+                    <br class="hidden md:block" />
 
-                            <button
-                                id="waterfallTab"
-                                onclick="switchDashboardTab('waterfall')"
-                                class="dashboard-tab active px-4 py-2 rounded-md border border-transparent text-xs sm:text-sm text-on-surface-variant"
-                            >
-                                Waterfall
-                            </button>
+                    before your users do.
 
-                            <button
-                                id="traceTab"
-                                onclick="switchDashboardTab('trace')"
-                                class="dashboard-tab px-4 py-2 rounded-md border border-transparent text-xs sm:text-sm text-on-surface-variant"
-                            >
-                                Trace JSON
-                            </button>
+                </h1>
 
-                        </div>
 
-                    </div>
+                <!-- Subheadline -->
 
+                <p
+                    class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-10 md:text-lg"
+                >
 
-                    <!-- ==================== WATERFALL VIEW ==================== -->
+                    Automated latency and error detection for modern backend
+                    pipelines. Deploy with confidence, powered by zero-overhead
+                    eBPF tracing.
 
-                    <div id="waterfallView" class="dashboard-view">
+                </p>
 
-                        <!-- Metrics -->
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <!-- CTAs -->
 
-                            <div class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all">
+                <div
+                    class="flex flex-col sm:flex-row gap-4 items-center w-full sm:w-auto"
+                >
 
-                                <div class="font-label-caps text-label-caps text-on-surface-variant mb-1">
-                                    Global P99 Latency
-                                </div>
+                    <!-- Start Monitoring -->
 
-                                <div class="flex items-baseline gap-2">
+                    <button
+                        onclick="scrollToSection('dashboard')"
+                        class="w-full sm:w-auto bg-[#fafafa] text-[#09090b] px-6 py-3 rounded font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-[#e5e5e5] transition-colors relative group"
+                    >
 
-                                    <div class="text-2xl font-bold text-on-surface font-headline-lg">
-                                        124ms
-                                    </div>
+                        <div
+                            class="absolute inset-0 rounded bg-primary-container blur-md opacity-20 group-hover:opacity-40 transition-opacity"
+                        ></div>
 
-                                    <div class="text-error font-body-md text-xs flex items-center">
+                        <span class="relative z-10">
+                            Start Monitoring in 60s
+                        </span>
 
-                                        <span class="material-symbols-outlined text-[12px]">
-                                            trending_up
-                                        </span>
+                        <span
+                            class="material-symbols-outlined relative z-10"
+                        >
+                            rocket_launch
+                        </span>
 
-                                        +12%
+                    </button>
 
-                                    </div>
 
-                                </div>
+                    <!-- Docs -->
 
-                            </div>
+                    <button
+                        onclick="scrollToSection('docs')"
+                        class="w-full sm:w-auto bg-transparent border border-[#27272a] text-[#fafafa] px-6 py-3 rounded font-headline-sm text-headline-sm hover:bg-[#18181b] transition-colors flex items-center justify-center gap-2"
+                    >
 
+                        Read the Docs
 
-                            <div class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg relative overflow-hidden hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all">
+                        <span class="material-symbols-outlined">
+                            menu_book
+                        </span>
 
-                                <div class="absolute right-3 top-3">
+                    </button>
 
-                                    <span class="relative flex h-2 w-2">
+                </div>
 
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
 
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"></span>
+                <!-- =================================================
+                     DASHBOARD
+                ================================================= -->
 
-                                    </span>
+                <div
+                    id="dashboard"
+                    class="mt-20 w-full max-w-5xl slide-up-fade scroll-mt-28"
+                    style="animation-delay: 0.2s;"
+                >
 
-                                </div>
+                    <div
+                        class="dashboard-shell bg-[#18181b] border border-[#27272a] rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)] overflow-hidden transition-colors hover:border-[#3f3f46]"
+                    >
 
-                                <div class="font-label-caps text-label-caps text-on-surface-variant mb-1">
-                                    Events / Sec
-                                </div>
 
-                                <div class="text-2xl font-bold text-on-surface font-headline-lg">
-                                    4,201
-                                </div>
+                        <!-- Browser Bar -->
 
-                            </div>
+                        <div
+                            class="flex items-center justify-between px-4 py-3 border-b border-[#27272a] bg-[#1c1b1d]"
+                        >
 
-
-                            <div class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all">
-
-                                <div class="font-label-caps text-label-caps text-on-surface-variant mb-1">
-                                    Error Rate
-                                </div>
-
-                                <div class="text-2xl font-bold text-on-surface font-headline-lg">
-                                    0.01%
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Waterfall -->
-
-                        <div class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg">
-
-                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
-
-                                <div class="font-label-caps text-label-caps text-on-surface-variant">
-                                    Latency Distribution (Last 1hr)
-                                </div>
-
-                                <div class="flex gap-2 items-center">
-
-                                    <span class="w-2 h-2 rounded bg-secondary"></span>
-
-                                    <span class="text-xs text-on-surface-variant mr-2">
-                                        Normal
-                                    </span>
-
-                                    <span class="w-2 h-2 rounded bg-error"></span>
-
-                                    <span class="text-xs text-on-surface-variant">
-                                        Regression
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- Chart -->
-
-                            <div class="flex items-end gap-1 h-[180px] sm:h-[220px]">
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 20%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 30%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 25%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 40%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 35%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 45%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 30%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 20%"></div>
-
-
-                                <!-- Regression Spike -->
+                            <div class="flex gap-2">
 
                                 <div
-                                    class="w-full bg-error rounded-t relative group"
-                                    style="height: 90%"
+                                    class="w-3 h-3 rounded-full bg-[#3f3f46]"
+                                ></div>
+
+                                <div
+                                    class="w-3 h-3 rounded-full bg-[#3f3f46]"
+                                ></div>
+
+                                <div
+                                    class="w-3 h-3 rounded-full bg-[#3f3f46]"
+                                ></div>
+
+                            </div>
+
+
+                            <div
+                                class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2 bg-[#27272a] px-3 py-1 rounded-full"
+                            >
+
+                                <span
+                                    class="material-symbols-outlined text-[14px]"
                                 >
+                                    lock
+                                </span>
 
-                                    <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#27272a] text-[#fafafa] text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-10 border border-[#3f3f46]">
-
-                                        POST /checkout +320ms
-
-                                    </div>
-
-                                </div>
-
-                                <div class="w-full bg-error rounded-t" style="height: 75%"></div>
-
-                                <div class="w-full bg-error rounded-t" style="height: 85%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 40%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 30%"></div>
-
-                                <div class="w-full bg-secondary-container rounded-t" style="height: 25%"></div>
+                                pulsetrace.io / dashboard
 
                             </div>
 
 
-                            <!-- Regression Alert -->
-
-                            <div class="mt-5 p-4 rounded-lg border border-[#7f1d1d] bg-[#450a0a]/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-
-                                <div class="flex items-start gap-3">
-
-                                    <span class="material-symbols-outlined text-error">
-                                        warning
-                                    </span>
-
-                                    <div>
-
-                                        <div class="text-sm font-semibold text-on-surface">
-                                            Regression detected
-                                        </div>
-
-                                        <div class="text-xs text-on-surface-variant mt-1">
-                                            POST /checkout
-                                            <span class="text-error font-semibold">
-                                                +320ms
-                                            </span>
-                                            above baseline
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="text-xs font-code-sm text-error">
-                                    P99 threshold exceeded
-                                </div>
-
-                            </div>
+                            <div class="w-16"></div>
 
                         </div>
 
-                    </div>
+
+                        <div class="p-4 sm:p-6">
 
 
-                    <!-- ==================== TRACE JSON VIEW ==================== -->
+                            <!-- Demo telemetry label -->
 
-                    <div id="traceView" class="dashboard-view hidden">
+                            <div
+                                class="flex items-center justify-center mb-4"
+                            >
 
-                        <div class="bg-[#000000] border border-[#27272a] rounded-lg p-4 sm:p-6 font-code-sm text-code-sm">
+                                <span
+                                    class="text-[10px] uppercase tracking-widest font-code-sm text-on-surface-variant opacity-60"
+                                >
+                                    Interactive demo telemetry
+                                </span>
 
-                            <div class="flex justify-between items-center mb-4 border-b border-[#27272a] pb-3">
+                            </div>
 
-                                <div class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
 
-                                    <span class="w-2 h-2 rounded-full bg-error"></span>
+                            <!-- Dashboard tabs -->
 
-                                    Latest Regression Trace
+                            <div class="flex items-center justify-center mb-6">
+
+                                <div
+                                    class="inline-flex items-center gap-1 p-1 bg-[#09090b] border border-[#27272a] rounded-lg"
+                                >
+
+                                    <button
+                                        id="waterfallTab"
+                                        onclick="switchDashboardTab('waterfall')"
+                                        class="dashboard-tab active px-4 py-2 rounded-md border border-transparent text-xs sm:text-sm text-on-surface-variant"
+                                    >
+                                        Waterfall
+                                    </button>
+
+                                    <button
+                                        id="traceTab"
+                                        onclick="switchDashboardTab('trace')"
+                                        class="dashboard-tab px-4 py-2 rounded-md border border-transparent text-xs sm:text-sm text-on-surface-variant"
+                                    >
+                                        Trace JSON
+                                    </button>
 
                                 </div>
 
-                                <button
-                                    onclick="copyTrace()"
-                                    class="text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1"
-                                    title="Copy trace"
+                            </div>
+
+
+                            <!-- =================================================
+                                 WATERFALL VIEW
+                            ================================================= -->
+
+                            <div
+                                id="waterfallView"
+                                class="dashboard-view"
+                            >
+
+
+                                <!-- Metrics -->
+
+                                <div
+                                    class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"
                                 >
 
-                                    <span id="copyIcon" class="material-symbols-outlined text-[16px]">
-                                        content_copy
-                                    </span>
 
-                                    <span id="copyText" class="text-xs">
-                                        Copy
-                                    </span>
+                                    <!-- P99 -->
 
-                                </button>
+                                    <div
+                                        class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all"
+                                    >
+
+                                        <div
+                                            class="font-label-caps text-label-caps text-on-surface-variant mb-1"
+                                        >
+                                            Global P99 Latency
+                                        </div>
+
+                                        <div
+                                            class="flex items-baseline gap-2"
+                                        >
+
+                                            <div
+                                                class="text-2xl font-bold text-on-surface font-headline-lg"
+                                            >
+                                                124ms
+                                            </div>
+
+                                            <div
+                                                class="text-error font-body-md text-xs flex items-center"
+                                            >
+
+                                                <span
+                                                    class="material-symbols-outlined text-[12px]"
+                                                >
+                                                    trending_up
+                                                </span>
+
+                                                +12%
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Events -->
+
+                                    <div
+                                        class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg relative overflow-hidden hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all"
+                                    >
+
+                                        <div
+                                            class="absolute right-3 top-3"
+                                        >
+
+                                            <span
+                                                class="relative flex h-2 w-2"
+                                            >
+
+                                                <span
+                                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"
+                                                ></span>
+
+                                                <span
+                                                    class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"
+                                                ></span>
+
+                                            </span>
+
+                                        </div>
+
+                                        <div
+                                            class="font-label-caps text-label-caps text-on-surface-variant mb-1"
+                                        >
+                                            Events / Sec
+                                        </div>
+
+                                        <div
+                                            class="text-2xl font-bold text-on-surface font-headline-lg"
+                                        >
+                                            4,201
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Error -->
+
+                                    <div
+                                        class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg hover:border-[#3f3f46] hover:-translate-y-0.5 transition-all"
+                                    >
+
+                                        <div
+                                            class="font-label-caps text-label-caps text-on-surface-variant mb-1"
+                                        >
+                                            Error Rate
+                                        </div>
+
+                                        <div
+                                            class="text-2xl font-bold text-on-surface font-headline-lg"
+                                        >
+                                            0.01%
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Waterfall -->
+
+                                <div
+                                    class="bg-[#09090b] border border-[#27272a] p-4 rounded-lg"
+                                >
+
+                                    <div
+                                        class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4"
+                                    >
+
+                                        <div
+                                            class="font-label-caps text-label-caps text-on-surface-variant"
+                                        >
+                                            Latency Distribution (Last 1hr)
+                                        </div>
+
+
+                                        <div
+                                            class="flex gap-2 items-center"
+                                        >
+
+                                            <span
+                                                class="w-2 h-2 rounded bg-secondary"
+                                            ></span>
+
+                                            <span
+                                                class="text-xs text-on-surface-variant mr-2"
+                                            >
+                                                Normal
+                                            </span>
+
+                                            <span
+                                                class="w-2 h-2 rounded bg-error"
+                                            ></span>
+
+                                            <span
+                                                class="text-xs text-on-surface-variant"
+                                            >
+                                                Regression
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Chart -->
+
+                                    <div
+                                        class="flex items-end gap-1 h-[180px] sm:h-[220px]"
+                                    >
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:20%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:30%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:25%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:40%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:35%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:45%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:30%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:20%"
+                                        ></div>
+
+
+                                        <!-- Regression -->
+
+                                        <div
+                                            class="w-full bg-error rounded-t relative group"
+                                            style="height:90%"
+                                        >
+
+                                            <div
+                                                class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#27272a] text-[#fafafa] text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-10 border border-[#3f3f46]"
+                                            >
+                                                POST /checkout +320ms
+                                            </div>
+
+                                        </div>
+
+
+                                        <div
+                                            class="w-full bg-error rounded-t"
+                                            style="height:75%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-error rounded-t"
+                                            style="height:85%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:40%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:30%"
+                                        ></div>
+
+                                        <div
+                                            class="w-full bg-secondary-container rounded-t"
+                                            style="height:25%"
+                                        ></div>
+
+                                    </div>
+
+
+                                    <!-- Regression alert -->
+
+                                    <div
+                                        class="mt-5 p-4 rounded-lg border border-[#7f1d1d] bg-[#450a0a]/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                                    >
+
+                                        <div
+                                            class="flex items-start gap-3"
+                                        >
+
+                                            <span
+                                                class="material-symbols-outlined text-error"
+                                            >
+                                                warning
+                                            </span>
+
+                                            <div>
+
+                                                <div
+                                                    class="text-sm font-semibold text-on-surface"
+                                                >
+                                                    Regression detected
+                                                </div>
+
+                                                <div
+                                                    class="text-xs text-on-surface-variant mt-1"
+                                                >
+
+                                                    POST /checkout
+
+                                                    <span
+                                                        class="text-error font-semibold"
+                                                    >
+                                                        +320ms
+                                                    </span>
+
+                                                    above baseline
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <div
+                                            class="text-xs font-code-sm text-error"
+                                        >
+                                            P99 threshold exceeded
+                                        </div>
+
+                                    </div>
+
+                                </div>
 
                             </div>
+
+
+                            <!-- =================================================
+                                 TRACE JSON
+                            ================================================= -->
+
+                            <div
+                                id="traceView"
+                                class="dashboard-view hidden"
+                            >
+
+                                <div
+                                    class="trace-code bg-[#000000] border border-[#27272a] rounded-lg p-4 sm:p-6 font-code-sm text-code-sm"
+                                >
+
+                                    <div
+                                        class="flex justify-between items-center mb-4 border-b border-[#27272a] pb-3"
+                                    >
+
+                                        <div
+                                            class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2"
+                                        >
+
+                                            <span
+                                                class="w-2 h-2 rounded-full bg-error"
+                                            ></span>
+
+                                            Latest Regression Trace
+
+                                        </div>
+
+
+                                        <button
+                                            onclick="copyTrace()"
+                                            class="text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1"
+                                            title="Copy trace"
+                                        >
+
+                                            <span
+                                                id="copyIcon"
+                                                class="material-symbols-outlined text-[16px]"
+                                            >
+                                                content_copy
+                                            </span>
+
+                                            <span
+                                                id="copyText"
+                                                class="text-xs"
+                                            >
+                                                Copy
+                                            </span>
+
+                                        </button>
+
+                                    </div>
 
 
 <pre class="overflow-x-auto whitespace-pre-wrap text-on-surface"><code id="traceCode"><span class="code-syntax-keyword">const</span> trace = {
@@ -665,18 +1195,30 @@ tailwind.config = {
 }</code></pre>
 
 
-                            <div class="mt-5 pt-4 border-t border-[#27272a] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                    <div
+                                        class="mt-5 pt-4 border-t border-[#27272a] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                                    >
 
-                                <span class="text-xs text-on-surface-variant">
-                                    Trace ID:
-                                    <span class="text-secondary">
-                                        pt_8f31c2
-                                    </span>
-                                </span>
+                                        <span
+                                            class="text-xs text-on-surface-variant"
+                                        >
 
-                                <span class="text-xs text-error">
-                                    Regression +725ms
-                                </span>
+                                            Trace ID:
+
+                                            <span class="text-secondary">
+                                                pt_8f31c2
+                                            </span>
+
+                                        </span>
+
+
+                                        <span class="text-xs text-error">
+                                            Regression +725ms
+                                        </span>
+
+                                    </div>
+
+                                </div>
 
                             </div>
 
@@ -688,276 +1230,475 @@ tailwind.config = {
 
             </div>
 
-        </div>
-
-    </div>
-
-</section>
+        </section>
 
 
-<!-- ==================== TECHNICAL FEATURES ==================== -->
+        <!-- =====================================================
+             FEATURES
+        ===================================================== -->
 
-<section
-    id="docs"
-    class="py-24 px-gutter bg-[#09090b] border-t border-[#27272a] scroll-mt-20"
->
+        <section
+            id="docs"
+            class="py-24 px-gutter bg-[#09090b] border-t border-[#27272a] scroll-mt-20"
+        >
 
-    <div class="max-w-7xl mx-auto">
-
-        <div class="text-center mb-16">
-
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
-                Engineering at the edge.
-            </h2>
-
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
-                Built for systems that need to stay fast.
-            </p>
-
-        </div>
+            <div class="max-w-7xl mx-auto">
 
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center mb-16">
 
-            <!-- Feature 1 -->
+                    <h2
+                        class="font-headline-lg text-headline-lg text-on-surface mb-4"
+                    >
+                        Engineering at the edge.
+                    </h2>
 
-            <div class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors">
-
-                <div class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-primary">
-
-                    <span class="material-symbols-outlined">
-                        memory
-                    </span>
+                    <p
+                        class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto"
+                    >
+                        Built for systems that need to stay fast.
+                    </p>
 
                 </div>
 
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">
-                    Zero Overhead eBPF
-                </h3>
 
-                <p class="font-body-md text-body-md text-on-surface-variant">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-3 gap-6"
+                >
 
-                    Kernel-level tracing that attaches directly to system calls.
-                    Monitor every packet and latency spike without modifying your
-                    application code or adding overhead.
 
-                </p>
+                    <!-- Feature 1 -->
+
+                    <div
+                        class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors"
+                    >
+
+                        <div
+                            class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-primary"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                memory
+                            </span>
+
+                        </div>
+
+
+                        <h3
+                            class="font-headline-sm text-headline-sm text-on-surface mb-2"
+                        >
+                            Zero Overhead eBPF
+                        </h3>
+
+
+                        <p
+                            class="font-body-md text-body-md text-on-surface-variant"
+                        >
+
+                            Kernel-level tracing that attaches directly to
+                            system calls. Monitor every packet and latency
+                            spike without modifying your application code or
+                            adding overhead.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Feature 2 -->
+
+                    <div
+                        class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors relative overflow-hidden group"
+                    >
+
+                        <div
+                            class="absolute -right-10 -top-10 w-32 h-32 bg-error/10 blur-3xl rounded-full group-hover:bg-error/20 transition-colors pointer-events-none"
+                        ></div>
+
+
+                        <div
+                            class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-error"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                warning
+                            </span>
+
+                        </div>
+
+
+                        <h3
+                            class="font-headline-sm text-headline-sm text-on-surface mb-2"
+                        >
+                            Automated Regression Alerts
+                        </h3>
+
+
+                        <p
+                            class="font-body-md text-body-md text-on-surface-variant"
+                        >
+
+                            We establish statistical baselines for every
+                            endpoint. If
+
+                            <code
+                                class="font-code-sm text-code-sm bg-[#27272a] px-1 rounded text-on-surface"
+                            >
+                                POST /checkout
+                            </code>
+
+                            spikes by +320ms, an alert fires instantly.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Feature 3 -->
+
+                    <div
+                        class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors"
+                    >
+
+                        <div
+                            class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-secondary"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                cable
+                            </span>
+
+                        </div>
+
+
+                        <h3
+                            class="font-headline-sm text-headline-sm text-on-surface mb-2"
+                        >
+                            Deep Integration
+                        </h3>
+
+
+                        <p
+                            class="font-body-md text-body-md text-on-surface-variant mb-4"
+                        >
+
+                            Connects directly into your existing incident
+                            response pipeline.
+
+                        </p>
+
+
+                        <div class="flex gap-2 flex-wrap">
+
+                            <span
+                                class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant"
+                            >
+                                GitHub Actions
+                            </span>
+
+                            <span
+                                class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant"
+                            >
+                                Slack
+                            </span>
+
+                            <span
+                                class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant"
+                            >
+                                Datadog
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer
+        class="w-full border-t border-outline-variant bg-surface-container-lowest dark:bg-surface-container-lowest"
+    >
+
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-container-padding py-stack-lg gap-stack-md max-w-7xl mx-auto"
+        >
+
+            <div
+                class="font-label-caps text-label-caps text-on-surface flex items-center gap-2"
+            >
+
+                © 2026 PulseTrace. Systems Operational.
 
             </div>
 
 
-            <!-- Feature 2 -->
+            <nav
+                class="flex items-center gap-6 flex-wrap justify-center"
+            >
 
-            <div class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors relative overflow-hidden group">
+                <a
+                    href="#docs"
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
+                >
+                    Docs
+                </a>
 
-                <div class="absolute -right-10 -top-10 w-32 h-32 bg-error/10 blur-3xl rounded-full group-hover:bg-error/20 transition-colors pointer-events-none"></div>
+                <a
+                    href="#dashboard"
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
+                >
+                    API Reference
+                </a>
 
-                <div class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-error">
+                <a
+                    href="#docs"
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
+                >
+                    Security
+                </a>
 
-                    <span class="material-symbols-outlined">
-                        warning
-                    </span>
+                <a
+                    href="#"
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
+                >
+                    GitHub
+                </a>
 
-                </div>
+                <a
+                    href="#"
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1"
+                >
 
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">
-                    Automated Regression Alerts
-                </h3>
+                    <span
+                        class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"
+                    ></span>
 
-                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Status
 
-                    We establish statistical baselines for every endpoint.
-                    If
+                </a>
 
-                    <code class="font-code-sm text-code-sm bg-[#27272a] px-1 rounded text-on-surface">
-                        POST /checkout
-                    </code>
-
-                    spikes by +320ms, an alert fires instantly.
-
-                </p>
-
-            </div>
-
-
-            <!-- Feature 3 -->
-
-            <div class="bg-[#18181b] border border-[#27272a] rounded-xl p-6 hover:border-[#3f3f46] transition-colors">
-
-                <div class="w-10 h-10 rounded bg-[#27272a] flex items-center justify-center mb-6 text-secondary">
-
-                    <span class="material-symbols-outlined">
-                        cable
-                    </span>
-
-                </div>
-
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">
-                    Deep Integration
-                </h3>
-
-                <p class="font-body-md text-body-md text-on-surface-variant mb-4">
-
-                    Connects directly into your existing incident response pipeline.
-
-                </p>
-
-                <div class="flex gap-2 flex-wrap">
-
-                    <span class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant">
-                        GitHub Actions
-                    </span>
-
-                    <span class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant">
-                        Slack
-                    </span>
-
-                    <span class="px-2 py-1 rounded bg-[#27272a] font-label-caps text-label-caps text-on-surface-variant">
-                        Datadog
-                    </span>
-
-                </div>
-
-            </div>
+            </nav>
 
         </div>
 
-    </div>
-
-</section>
-
-</main>
+    </footer>
 
 
-<!-- ==================== FOOTER ==================== -->
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
 
-<footer class="w-full border-t border-outline-variant bg-surface-container-lowest dark:bg-surface-container-lowest">
+    <script>
 
-    <div class="flex flex-col md:flex-row justify-between items-center px-container-padding py-stack-lg gap-stack-md max-w-7xl mx-auto">
+        /* =====================================================
+           THEME SYSTEM
+        ===================================================== */
 
-        <div class="font-label-caps text-label-caps text-on-surface flex items-center gap-2">
-
-            © 2026 PulseTrace. Systems Operational.
-
-        </div>
-
-
-        <nav class="flex items-center gap-6 flex-wrap justify-center">
-
-            <a
-                href="#docs"
-                class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
-            >
-                Docs
-            </a>
-
-            <a
-                href="#dashboard"
-                class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
-            >
-                API Reference
-            </a>
-
-            <a
-                href="#docs"
-                class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
-            >
-                Security
-            </a>
-
-            <a
-                href="#"
-                class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
-            >
-                GitHub
-            </a>
-
-            <a
-                href="#"
-                class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1"
-            >
-
-                <span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_4px_rgba(78,222,163,0.8)]"></span>
-
-                Status
-
-            </a>
-
-        </nav>
-
-    </div>
-
-</footer>
+        const savedTheme =
+            localStorage.getItem("pulsetrace-theme");
 
 
-<!-- ==================== JAVASCRIPT ==================== -->
+        /*
+         * Apply saved theme before page interaction.
+         */
 
-<script>
+        if (savedTheme === "light") {
 
-    /*
-     * Smooth scrolling for CTA buttons and navigation.
-     */
+            document.body.classList.add("light-theme");
 
-    function scrollToSection(sectionId) {
-
-        const section = document.getElementById(sectionId);
-
-        if (section) {
-
-            section.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        }
-
-    }
-
-
-    /*
-     * Dashboard Waterfall / Trace JSON tabs.
-     */
-
-    function switchDashboardTab(tab) {
-
-        const waterfallView = document.getElementById("waterfallView");
-        const traceView = document.getElementById("traceView");
-
-        const waterfallTab = document.getElementById("waterfallTab");
-        const traceTab = document.getElementById("traceTab");
-
-
-        if (tab === "waterfall") {
-
-            waterfallView.classList.remove("hidden");
-            traceView.classList.add("hidden");
-
-            waterfallTab.classList.add("active");
-            traceTab.classList.remove("active");
+            document.documentElement.classList.remove("dark");
 
         }
 
 
-        if (tab === "trace") {
+        /*
+         * Update theme icon.
+         */
 
-            waterfallView.classList.add("hidden");
-            traceView.classList.remove("hidden");
+        function updateThemeIcon() {
 
-            traceTab.classList.add("active");
-            waterfallTab.classList.remove("active");
+            const icon =
+                document.getElementById("themeIcon");
+
+            if (!icon) return;
+
+
+            if (
+                document.body.classList.contains(
+                    "light-theme"
+                )
+            ) {
+
+                icon.textContent = "dark_mode";
+
+            } else {
+
+                icon.textContent = "light_mode";
+
+            }
 
         }
 
-    }
+
+        /*
+         * Toggle between dark and light mode.
+         */
+
+        function toggleTheme() {
+
+            const isLight =
+                document.body.classList.toggle(
+                    "light-theme"
+                );
 
 
-    /*
-     * Copy trace JSON.
-     */
+            document.documentElement.classList.toggle(
+                "dark",
+                !isLight
+            );
 
-    function copyTrace() {
 
-        const traceText = `const trace = {
+            localStorage.setItem(
+                "pulsetrace-theme",
+                isLight ? "light" : "dark"
+            );
+
+
+            updateThemeIcon();
+
+        }
+
+
+        /*
+         * Initialize theme.
+         */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                updateThemeIcon();
+
+            }
+        );
+
+
+        /* =====================================================
+           SMOOTH SCROLLING
+        ===================================================== */
+
+        function scrollToSection(sectionId) {
+
+            const section =
+                document.getElementById(sectionId);
+
+
+            if (section) {
+
+                section.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "start"
+
+                });
+
+            }
+
+        }
+
+
+        /* =====================================================
+           DASHBOARD TABS
+        ===================================================== */
+
+        function switchDashboardTab(tab) {
+
+            const waterfallView =
+                document.getElementById(
+                    "waterfallView"
+                );
+
+            const traceView =
+                document.getElementById(
+                    "traceView"
+                );
+
+
+            const waterfallTab =
+                document.getElementById(
+                    "waterfallTab"
+                );
+
+            const traceTab =
+                document.getElementById(
+                    "traceTab"
+                );
+
+
+            if (tab === "waterfall") {
+
+                waterfallView.classList.remove(
+                    "hidden"
+                );
+
+                traceView.classList.add(
+                    "hidden"
+                );
+
+
+                waterfallTab.classList.add(
+                    "active"
+                );
+
+                traceTab.classList.remove(
+                    "active"
+                );
+
+            }
+
+
+            if (tab === "trace") {
+
+                waterfallView.classList.add(
+                    "hidden"
+                );
+
+                traceView.classList.remove(
+                    "hidden"
+                );
+
+
+                traceTab.classList.add(
+                    "active"
+                );
+
+                waterfallTab.classList.remove(
+                    "active"
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           COPY TRACE
+        ===================================================== */
+
+        function copyTrace() {
+
+            const traceText = `const trace = {
   "endpoint": "POST /api/v1/checkout",
   "status": 503,
   "latency_ms": 845,
@@ -972,46 +1713,67 @@ tailwind.config = {
   ]
 }`;
 
-        navigator.clipboard.writeText(traceText)
-            .then(() => {
 
-                const copyIcon = document.getElementById("copyIcon");
-                const copyText = document.getElementById("copyText");
+            navigator.clipboard
+                .writeText(traceText)
 
-                copyIcon.textContent = "check";
-                copyText.textContent = "Copied";
+                .then(() => {
 
-                setTimeout(() => {
+                    const copyIcon =
+                        document.getElementById(
+                            "copyIcon"
+                        );
 
-                    copyIcon.textContent = "content_copy";
-                    copyText.textContent = "Copy";
-
-                }, 1800);
-
-            })
-            .catch(() => {
-
-                alert("Trace could not be copied.");
-
-            });
-
-    }
+                    const copyText =
+                        document.getElementById(
+                            "copyText"
+                        );
 
 
-    /*
-     * Sign-in is intentionally a lightweight demo interaction.
-     * No real authentication/backend is required for this landing page.
-     */
+                    copyIcon.textContent =
+                        "check";
 
-    function showSignInMessage() {
+                    copyText.textContent =
+                        "Copied";
 
-        alert(
-            "PulseTrace Sign In\n\nAuthentication is not connected in this product demo."
-        );
 
-    }
+                    setTimeout(() => {
 
-</script>
+                        copyIcon.textContent =
+                            "content_copy";
+
+                        copyText.textContent =
+                            "Copy";
+
+                    }, 1800);
+
+                })
+
+                .catch(() => {
+
+                    alert(
+                        "Trace could not be copied."
+                    );
+
+                });
+
+        }
+
+
+        /* =====================================================
+           SIGN IN DEMO
+        ===================================================== */
+
+        function showSignInMessage() {
+
+            alert(
+                "PulseTrace Sign In\n\nAuthentication is not connected in this product demo."
+            );
+
+        }
+
+    </script>
 
 </body>
+
 </html>
