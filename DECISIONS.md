@@ -1,9 +1,12 @@
 # DECISIONS.md: PulseTrace Landing Page Design & Technical Rationale
 
-### 1. Why this presentation/layout strategy over the obvious alternative?
-The standard "SaaS landing page" template relies on generic feature cards and stock illustrations to explain value. I rejected this in favor of a **"Show, Don't Tell"** strategy centered around a high-fidelity interactive latency trace card above the fold. 
+### ### 1. Why this ingestion strategy over the obvious alternative I rejected?
 
-For a developer-first product like PulseTrace, the value isn't in a promise; it's in the granularity of the data. By placing a realistic trace waterfall and a JSON regression snippet front-and-center, we immediately satisfy the technical curiosity of the visitor. This approach builds instant credibility by demonstrating exactly what the tool captures—eBPF-level insights—rather than hiding behind marketing abstractions.
+I chose a **client-side simulated ingestion approach** for the PulseTrace landing-page demo instead of building a real backend ingestion pipeline. The obvious alternative was to connect the page to a live telemetry/API stream, but that would have shifted the focus from the premium product experience to backend infrastructure and setup.
+
+For this assessment, the goal was to make the product value immediately understandable within the first few seconds. Simulated trace events let me control the data shown in the demo, making the latency waterfall, P99 metrics, regression states, and JSON payloads predictable and visually clear without pretending they are real production measurements.
+
+This approach also kept the page fast, self-contained, and easy to deploy as a static site. With more time, I would replace the simulated events with a real ingestion layer that accepts telemetry, processes trace data, and streams live events into the monitoring interface.
 
 ### 2. One trade-off made under the time limit, and what you would do with a real week.
 The primary trade-off was implementing **client-side state mock simulations** for the dashboard visuals rather than a live-streaming data pipeline. Currently, the latency spikes and regressions are hard-coded loops designed to feel alive, but they lack the unpredictability of real network traffic.
